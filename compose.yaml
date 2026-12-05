@@ -1,0 +1,14 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    env_file:
+      - .env
+    environment:
+      MODEL_DIR: /artifacts
+    volumes:
+      - model-data:/artifacts
+
+volumes:
+  model-data:
