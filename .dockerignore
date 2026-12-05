@@ -1,0 +1,8 @@
+.env
+.git
+.venv
+venv
+artifacts
+__pycache__
+*.ipynb
+.ipynb_checkpoints
