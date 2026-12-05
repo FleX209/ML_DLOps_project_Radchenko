@@ -1,0 +1,17 @@
+.env
+secretkeys.py
+*.pem
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+artifacts/
+*.pkl
+
+mlruns/
+.pytest_cache/
+.mypy_cache/
