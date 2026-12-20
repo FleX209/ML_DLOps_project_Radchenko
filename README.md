@@ -17,6 +17,11 @@
 - `train.py` - то же обучение скриптом
 - `api.py` - `POST /predict`, модель грузится при старте
 - `Dockerfile.train`,`Dockerfile.api`, `compose.yaml`
+- `03_mlflow.ipynb` - два запуска Ridge и сравнение в MLflow
+- `tests/` - pytest без S3 и без Docker
+- `.github/workflows/tests.yml` - те же тесты в GitHub Actions
+- `app.py` - Streamlit по CSV с предсказаниями
+- `data/base_pred.csv`, `data/new_pred.csv` - примеры для Streamlit
 - `requirements.txt`,`.env.example`
 
 `model.pkl` при запуске появляется
@@ -61,3 +66,23 @@ curl -X POST http://127.0.0.1:8000/predict \
 `bathrooms`, `bedrooms`, `beds` и `minimum_nights` можно не передавать, пропуск заполнит сохранённый Pipeline
 
 Остановить: `docker compose down`.
+
+## MLflow
+
+Ноутбук `03_mlflow.ipynb` пишет эксперименты в локальный `mlflow.db`. Два запуска с разным `alpha`, в каждом параметры, MAE и R2 на тесте и `model.pkl` как артефакт. Сравнение через `mlflow.search_runs()`. Отдельный сервер не нужен.
+
+## Тесты
+
+```bash
+pytest
+```
+
+Маленькая таблица, подмена S3, сохранение Pipeline и `POST /predict` через TestClient. Живой Docker и настоящий бакет не нужны.
+
+## Streamlit
+
+```bash
+streamlit run app.py
+```
+
+Откроется http://127.0.0.1:8501. Если CSV не загружать, берутся `data/base_pred.csv` и `data/new_pred.csv`. В файле нужна колонка `pred`. Можно загрузить свою базовую и новую выборку: приложение покажет число объектов, статистики и сравнение распределений.
