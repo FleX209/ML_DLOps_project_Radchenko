@@ -6,3 +6,4 @@ boto3==1.43.26
 fastapi==0.135.2
 uvicorn==0.44.0
 python-dotenv==1.2.2
+mlflow==3.18.2
